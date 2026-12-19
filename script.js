@@ -1,10 +1,3 @@
-// Import configuration
-import { config } from './config.js';
-
-// API configuration
-const API_KEY = config.API_KEY;
-const BASE_URL = 'https://api.openweathermap.org/data/2.5';
-
 // DOM Elements
 const searchInput = document.getElementById('search-input');
 const searchBtn = document.getElementById('search-btn');
@@ -57,10 +50,10 @@ async function getWeatherByCoords(lat, lon) {
     try {
         showLoading();
         const weatherData = await fetch(
-            `${BASE_URL}/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`
+            `/api/weather?type=weather&lat=${lat}&lon=${lon}`
         );
         const forecastData = await fetch(
-            `${BASE_URL}/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`
+            `/api/weather?type=forecast&lat=${lat}&lon=${lon}`
         );
 
         const weather = await weatherData.json();
@@ -79,10 +72,10 @@ async function getWeatherByCity(city) {
     try {
         showLoading();
         const weatherData = await fetch(
-            `${BASE_URL}/weather?q=${city}&appid=${API_KEY}&units=metric`
+            `/api/weather?type=weather&city=${encodeURIComponent(city)}`
         );
         const forecastData = await fetch(
-            `${BASE_URL}/forecast?q=${city}&appid=${API_KEY}&units=metric`
+            `/api/weather?type=forecast&city=${encodeURIComponent(city)}`
         );
 
         const weather = await weatherData.json();
